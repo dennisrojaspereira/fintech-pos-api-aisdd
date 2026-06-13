@@ -4,7 +4,7 @@ API de Point-of-Sale para fintech, construída sob disciplina de **Spec-Driven D
 
 ## Pré-requisitos
 
-- Node.js >= 20
+- Node.js >= 21
 - npm 10+
 - Docker + Docker Compose (para Postgres 16 + Redis 7 nos testes de integração)
 
@@ -12,7 +12,7 @@ API de Point-of-Sale para fintech, construída sob disciplina de **Spec-Driven D
 
 | Camada | Tecnologia |
 |---|---|
-| HTTP / runtime | Fastify v5 + TypeScript 5.6 (ESM, NodeNext, strict + `noUncheckedIndexedAccess` + `exactOptionalPropertyTypes`) |
+| HTTP / runtime | Fastify v5 + TypeScript 5.8 (ESM, NodeNext, strict + `noUncheckedIndexedAccess` + `exactOptionalPropertyTypes`) |
 | ORM | Prisma 5.22 + PostgreSQL 16 |
 | Cache + filas | Redis 7 (ioredis) + Redlock + BullMQ 5 |
 | Auth | jsonwebtoken (RS256, scopes, tenant isolation) |
