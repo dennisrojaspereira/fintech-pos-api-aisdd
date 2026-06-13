@@ -28,9 +28,9 @@ const envSchema = z.object({
 
   ACQUIRER_BASE_URL: z.string().url(),
   ACQUIRER_API_KEY: z.string().min(1),
-  ACQUIRER_TIMEOUT_MS: z.coerce.number().int().positive().default(25_000),
+  ACQUIRER_TIMEOUT_MS: z.coerce.number().int().positive().default(5_000),
 
-  RECONCILIATION_ASYNC_THRESHOLD: z.coerce.number().int().positive().default(10_000),
+  RECONCILIATION_ASYNC_THRESHOLD: z.coerce.number().int().positive().default(100),
 
   OTEL_EXPORTER_OTLP_ENDPOINT: z.string().url().optional(),
   OTEL_SERVICE_NAME: z.string().default('fintech-pos-api'),
