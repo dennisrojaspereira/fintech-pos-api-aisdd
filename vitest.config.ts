@@ -35,8 +35,8 @@ export default defineConfig({
           environment: 'node',
           // Tarefas 16.x devem rodar contra Postgres+Redis docker.
           // Aumenta timeout para suportar boot do acquirer-stub e migrations.
-          testTimeout: 30_000,
-          hookTimeout: 60_000,
+          testTimeout: 60_000,
+          hookTimeout: 30_000,
         },
       },
     ],
