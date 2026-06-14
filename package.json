@@ -27,6 +27,8 @@
     "prisma:deploy": "prisma migrate deploy",
     "infra:up": "docker compose up -d",
     "infra:down": "docker compose down",
+    "audit": "npm audit --fix --production",
+    "audit:report": "npm audit --json > audit-report.json",
     "sdd": "npx ai-sdd",
     "sdd:init": "npx ai-sdd /sdd:spec-init",
     "sdd:requirements": "npx ai-sdd /sdd:spec-requirements",
