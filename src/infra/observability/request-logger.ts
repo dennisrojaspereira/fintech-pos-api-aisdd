@@ -36,7 +36,9 @@ function resolveCorrelationId(request: FastifyRequest): string {
     return headerVal.trim();
   }
   if (Array.isArray(headerVal) && headerVal.length > 0) {
-    const first = headerVal[0];
+    // Use .at(0) so the type is string | undefined under noUncheckedIndexedAccess
+    // (TS 5.8), which the typeof guard below then narrows safely.
+    const first = headerVal.at(0);
     if (typeof first === 'string' && first.trim().length > 0) {
       return first.trim();
     }
