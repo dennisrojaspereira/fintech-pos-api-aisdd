@@ -139,7 +139,9 @@ function extractBearerToken(request: FastifyRequest): string | null {
 function isPublicRoute(request: FastifyRequest): boolean {
   if (request.method !== 'GET') return false;
   // request.url pode incluir querystring; comparar pelo path puro.
-  const pathOnly = request.url.split('?')[0] ?? request.url;
+  // Use .at(0) so the return type is explicitly string | undefined under
+  // noUncheckedIndexedAccess (TS 5.8), avoiding implicit widening.
+  const pathOnly = request.url.split('?').at(0) ?? request.url;
   return pathOnly === '/health';
 }
 
