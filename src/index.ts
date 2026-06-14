@@ -17,7 +17,28 @@ import {
   startTelemetry,
 } from './infra/observability/tracing.js';
 
+/**
+ * Node 22 removed support for --experimental-loader in NODE_OPTIONS.
+ * Strip incompatible flags early so Fastify can initialise cleanly.
+ * Fixes KAN-11: ERR_LOADER_CHAIN_INCOMPATIBLE crash on production startup.
+ */
+function sanitizeNodeOptions(): void {
+  const raw = process.env['NODE_OPTIONS'];
+  if (!raw) return;
+  const cleaned = raw
+    .split(/\s+/)
+    .filter((flag) => flag !== '--experimental-loader' && !flag.startsWith('--experimental-loader='))
+    .join(' ')
+    .trim();
+  if (cleaned) {
+    process.env['NODE_OPTIONS'] = cleaned;
+  } else {
+    delete process.env['NODE_OPTIONS'];
+  }
+}
+
 async function main(): Promise<void> {
+  sanitizeNodeOptions();
   const env = loadEnv();
 
   // Telemetry deve iniciar ANTES do buildServer para que as auto
