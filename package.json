@@ -64,7 +64,7 @@
   },
   "devDependencies": {
     "@types/jsonwebtoken": "^9.0.7",
-    "@types/node": "^20.17.6",
+    "@types/node": "^22.0.0",
     "@types/opossum": "^8.1.8",
     "autocannon": "^7.15.0",
     "prisma": "^5.22.0",
