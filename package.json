@@ -5,7 +5,7 @@
   "description": "API de Point-of-Sale para fintech — desenvolvida com Spec-Driven Development (ai-sdd)",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "main": "dist/index.js",
   "scripts": {
